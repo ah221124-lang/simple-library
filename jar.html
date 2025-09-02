@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Library</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: darkblue; }
+    input, button { padding: 6px; margin: 5px; }
+    ul { margin-top: 15px; }
+    li { margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+  <h1>📚 Simple Library</h1>
+
+  <label>Book Title:</label>
+  <input type="text" id="title" placeholder="Enter book title">
+  <br>
+  <label>Author:</label>
+  <input type="text" id="author" placeholder="Enter author name">
+  <br>
+  <button onclick="addBook()">Add Book</button>
+
+  <h2>Book List</h2>
+  <ul id="bookList"></ul>
+
+  <script>
+    let books = [];
+
+    function addBook() {
+      let title = document.getElementById("title").value;
+      let author = document.getElementById("author").value;
+
+      if (title && author) {
+        books.push({title: title, author: author});
+        displayBooks();
+        document.getElementById("title").value = "";
+        document.getElementById("author").value = "";
+      } else {
+        alert("Please enter both title and author.");
+      }
+    }
+
+    function displayBooks() {
+      let list = document.getElementById("bookList");
+      list.innerHTML = "";
+      books.forEach((book, index) => {
+        list.innerHTML += "<li>" + book.title + " by " + book.author + "</li>";
+      });
+    }
+  </script>
+</body>
+</html>
